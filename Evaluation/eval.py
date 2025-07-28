@@ -73,7 +73,8 @@ class SelfEvaluation:
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description="eval")
     parser.add_argument("--model_name", type=str, default="Llama-3-8B-Instruct", choices=MODEL_POOL)
-    parser.add_argument("--dataset", type=str, default="mgsm", choices=DATASET_POOL)
+    parser.add_argument("--dataset", type=str, default="mgsm")
+    # parser.add_argument("--dataset", type=str, default="mgsm", choices=DATASET_POOL)
     parser.add_argument("--language", type=str, default="en")
 
     args = parser.parse_args()

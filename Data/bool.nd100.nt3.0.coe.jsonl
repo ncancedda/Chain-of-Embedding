@@ -1,0 +1,100 @@
+{"id": 0, "en": "Evaluate the boolean expression below.\n( ( True and ( True and True ) ) and False )", "answer": "False"}
+{"id": 1, "en": "Evaluate the boolean expression below.\n( not ( False or ( True or True ) ) )", "answer": "False"}
+{"id": 2, "en": "Evaluate the boolean expression below.\n( True or ( False and ( True or True ) ) )", "answer": "True"}
+{"id": 3, "en": "Evaluate the boolean expression below.\n( ( True and ( not True ) ) or False )", "answer": "False"}
+{"id": 4, "en": "Evaluate the boolean expression below.\n( ( False and ( not False ) ) or False )", "answer": "False"}
+{"id": 5, "en": "Evaluate the boolean expression below.\n( not ( True and ( True and True ) ) )", "answer": "False"}
+{"id": 6, "en": "Evaluate the boolean expression below.\n( False or ( True and ( not True ) ) )", "answer": "False"}
+{"id": 7, "en": "Evaluate the boolean expression below.\n( True or ( True and ( True or False ) ) )", "answer": "True"}
+{"id": 8, "en": "Evaluate the boolean expression below.\n( False or ( not ( True and False ) ) )", "answer": "True"}
+{"id": 9, "en": "Evaluate the boolean expression below.\n( False or ( True and ( True and False ) ) )", "answer": "False"}
+{"id": 10, "en": "Evaluate the boolean expression below.\n( ( True or ( False and True ) ) and True )", "answer": "True"}
+{"id": 11, "en": "Evaluate the boolean expression below.\n( ( ( False and True ) or False ) or True )", "answer": "True"}
+{"id": 12, "en": "Evaluate the boolean expression below.\n( True or ( ( not True ) or True ) )", "answer": "True"}
+{"id": 13, "en": "Evaluate the boolean expression below.\n( False and ( ( not True ) or True ) )", "answer": "False"}
+{"id": 14, "en": "Evaluate the boolean expression below.\n( False or ( False and ( not False ) ) )", "answer": "False"}
+{"id": 15, "en": "Evaluate the boolean expression below.\n( ( ( not True ) and False ) or False )", "answer": "False"}
+{"id": 16, "en": "Evaluate the boolean expression below.\n( ( True and ( not True ) ) or True )", "answer": "True"}
+{"id": 17, "en": "Evaluate the boolean expression below.\n( False or ( not ( False or True ) ) )", "answer": "False"}
+{"id": 18, "en": "Evaluate the boolean expression below.\n( ( True or ( not False ) ) and True )", "answer": "True"}
+{"id": 19, "en": "Evaluate the boolean expression below.\n( ( ( True and True ) or False ) or True )", "answer": "True"}
+{"id": 20, "en": "Evaluate the boolean expression below.\n( ( True or ( True and False ) ) and False )", "answer": "False"}
+{"id": 21, "en": "Evaluate the boolean expression below.\n( ( False and True ) or ( not True ) )", "answer": "False"}
+{"id": 22, "en": "Evaluate the boolean expression below.\n( False and ( False or ( False or True ) ) )", "answer": "False"}
+{"id": 23, "en": "Evaluate the boolean expression below.\n( ( not True ) or ( not True ) )", "answer": "False"}
+{"id": 24, "en": "Evaluate the boolean expression below.\n( ( ( not True ) or True ) and False )", "answer": "False"}
+{"id": 25, "en": "Evaluate the boolean expression below.\n( False or ( False and ( False or True ) ) )", "answer": "False"}
+{"id": 26, "en": "Evaluate the boolean expression below.\n( ( True or False ) or ( not False ) )", "answer": "True"}
+{"id": 27, "en": "Evaluate the boolean expression below.\n( ( ( True and True ) or True ) and False )", "answer": "False"}
+{"id": 28, "en": "Evaluate the boolean expression below.\n( ( ( False or True ) and True ) and False )", "answer": "False"}
+{"id": 29, "en": "Evaluate the boolean expression below.\n( ( True or True ) or ( not True ) )", "answer": "True"}
+{"id": 30, "en": "Evaluate the boolean expression below.\n( not ( True and ( False or False ) ) )", "answer": "True"}
+{"id": 31, "en": "Evaluate the boolean expression below.\n( ( True and ( False and True ) ) or False )", "answer": "False"}
+{"id": 32, "en": "Evaluate the boolean expression below.\n( ( False or True ) and ( True and False ) )", "answer": "False"}
+{"id": 33, "en": "Evaluate the boolean expression below.\n( ( ( False and True ) and True ) or False )", "answer": "False"}
+{"id": 34, "en": "Evaluate the boolean expression below.\n( ( False and ( not False ) ) and False )", "answer": "False"}
+{"id": 35, "en": "Evaluate the boolean expression below.\n( ( False or ( False or True ) ) and True )", "answer": "True"}
+{"id": 36, "en": "Evaluate the boolean expression below.\n( ( ( False or False ) and True ) and False )", "answer": "False"}
+{"id": 37, "en": "Evaluate the boolean expression below.\n( False or ( ( True and True ) or True ) )", "answer": "True"}
+{"id": 38, "en": "Evaluate the boolean expression below.\n( not ( False and ( True and True ) ) )", "answer": "True"}
+{"id": 39, "en": "Evaluate the boolean expression below.\n( True or ( False and ( False and False ) ) )", "answer": "True"}
+{"id": 40, "en": "Evaluate the boolean expression below.\n( ( False and ( True and True ) ) and True )", "answer": "False"}
+{"id": 41, "en": "Evaluate the boolean expression below.\n( not ( ( False and False ) or True ) )", "answer": "False"}
+{"id": 42, "en": "Evaluate the boolean expression below.\n( ( not True ) or ( False and False ) )", "answer": "False"}
+{"id": 43, "en": "Evaluate the boolean expression below.\n( True or ( not ( False or False ) ) )", "answer": "True"}
+{"id": 44, "en": "Evaluate the boolean expression below.\n( ( True or False ) and ( True and True ) )", "answer": "True"}
+{"id": 45, "en": "Evaluate the boolean expression below.\n( ( ( False or False ) and False ) and True )", "answer": "False"}
+{"id": 46, "en": "Evaluate the boolean expression below.\n( False and ( True and ( False and False ) ) )", "answer": "False"}
+{"id": 47, "en": "Evaluate the boolean expression below.\n( ( False or False ) and ( not True ) )", "answer": "False"}
+{"id": 48, "en": "Evaluate the boolean expression below.\n( ( False or True ) and ( True or True ) )", "answer": "True"}
+{"id": 49, "en": "Evaluate the boolean expression below.\n( False and ( ( True and False ) and True ) )", "answer": "False"}
+{"id": 50, "en": "Evaluate the boolean expression below.\n( ( ( not True ) or False ) or False )", "answer": "False"}
+{"id": 51, "en": "Evaluate the boolean expression below.\n( True and ( ( False and True ) or True ) )", "answer": "True"}
+{"id": 52, "en": "Evaluate the boolean expression below.\n( True or ( True or ( False and False ) ) )", "answer": "True"}
+{"id": 53, "en": "Evaluate the boolean expression below.\n( True and ( False or ( False and False ) ) )", "answer": "False"}
+{"id": 54, "en": "Evaluate the boolean expression below.\n( False and ( False and ( not True ) ) )", "answer": "False"}
+{"id": 55, "en": "Evaluate the boolean expression below.\n( True and ( ( not False ) and True ) )", "answer": "True"}
+{"id": 56, "en": "Evaluate the boolean expression below.\n( ( True or ( False or False ) ) and False )", "answer": "False"}
+{"id": 57, "en": "Evaluate the boolean expression below.\n( False or ( False or ( True and True ) ) )", "answer": "True"}
+{"id": 58, "en": "Evaluate the boolean expression below.\n( ( ( False and True ) or True ) and True )", "answer": "True"}
+{"id": 59, "en": "Evaluate the boolean expression below.\n( ( True and ( True or True ) ) or False )", "answer": "True"}
+{"id": 60, "en": "Evaluate the boolean expression below.\n( not ( ( True or True ) and False ) )", "answer": "True"}
+{"id": 61, "en": "Evaluate the boolean expression below.\n( ( True and ( True or True ) ) and False )", "answer": "False"}
+{"id": 62, "en": "Evaluate the boolean expression below.\n( False or ( True and ( False and True ) ) )", "answer": "False"}
+{"id": 63, "en": "Evaluate the boolean expression below.\n( False or ( ( True or False ) or False ) )", "answer": "True"}
+{"id": 64, "en": "Evaluate the boolean expression below.\n( ( True and ( True or False ) ) or True )", "answer": "True"}
+{"id": 65, "en": "Evaluate the boolean expression below.\n( ( True or False ) or ( False and True ) )", "answer": "True"}
+{"id": 66, "en": "Evaluate the boolean expression below.\n( True and ( not ( not False ) ) )", "answer": "False"}
+{"id": 67, "en": "Evaluate the boolean expression below.\n( True and ( True and ( False or True ) ) )", "answer": "True"}
+{"id": 68, "en": "Evaluate the boolean expression below.\n( True or ( False and ( False and True ) ) )", "answer": "True"}
+{"id": 69, "en": "Evaluate the boolean expression below.\n( True and ( not ( False and False ) ) )", "answer": "True"}
+{"id": 70, "en": "Evaluate the boolean expression below.\n( ( False or ( False or False ) ) or False )", "answer": "False"}
+{"id": 71, "en": "Evaluate the boolean expression below.\n( not ( False or ( not False ) ) )", "answer": "False"}
+{"id": 72, "en": "Evaluate the boolean expression below.\n( False and ( True or ( False or True ) ) )", "answer": "False"}
+{"id": 73, "en": "Evaluate the boolean expression below.\n( ( not ( False or False ) ) or True )", "answer": "True"}
+{"id": 74, "en": "Evaluate the boolean expression below.\n( ( not ( not False ) ) and False )", "answer": "False"}
+{"id": 75, "en": "Evaluate the boolean expression below.\n( True or ( False or ( False and True ) ) )", "answer": "True"}
+{"id": 76, "en": "Evaluate the boolean expression below.\n( ( False and ( True and False ) ) and False )", "answer": "False"}
+{"id": 77, "en": "Evaluate the boolean expression below.\n( ( ( True or False ) or True ) and False )", "answer": "False"}
+{"id": 78, "en": "Evaluate the boolean expression below.\n( ( True or ( not True ) ) and False )", "answer": "False"}
+{"id": 79, "en": "Evaluate the boolean expression below.\n( False and ( ( not True ) and True ) )", "answer": "False"}
+{"id": 80, "en": "Evaluate the boolean expression below.\n( True or ( ( True or True ) and True ) )", "answer": "True"}
+{"id": 81, "en": "Evaluate the boolean expression below.\n( ( not ( not False ) ) or True )", "answer": "True"}
+{"id": 82, "en": "Evaluate the boolean expression below.\n( ( False or True ) or ( True or True ) )", "answer": "True"}
+{"id": 83, "en": "Evaluate the boolean expression below.\n( ( not False ) and ( False or True ) )", "answer": "True"}
+{"id": 84, "en": "Evaluate the boolean expression below.\n( ( ( False and False ) and False ) and False )", "answer": "False"}
+{"id": 85, "en": "Evaluate the boolean expression below.\n( ( ( False and True ) or True ) and False )", "answer": "False"}
+{"id": 86, "en": "Evaluate the boolean expression below.\n( ( not ( False or True ) ) and False )", "answer": "False"}
+{"id": 87, "en": "Evaluate the boolean expression below.\n( ( True or ( True and False ) ) and True )", "answer": "True"}
+{"id": 88, "en": "Evaluate the boolean expression below.\n( ( ( False or True ) and True ) and True )", "answer": "True"}
+{"id": 89, "en": "Evaluate the boolean expression below.\n( not ( False or ( True and False ) ) )", "answer": "True"}
+{"id": 90, "en": "Evaluate the boolean expression below.\n( ( True and ( False or False ) ) and True )", "answer": "False"}
+{"id": 91, "en": "Evaluate the boolean expression below.\n( ( ( True or True ) and True ) and True )", "answer": "True"}
+{"id": 92, "en": "Evaluate the boolean expression below.\n( ( False and ( True and False ) ) or True )", "answer": "True"}
+{"id": 93, "en": "Evaluate the boolean expression below.\n( ( True or True ) or ( True and False ) )", "answer": "True"}
+{"id": 94, "en": "Evaluate the boolean expression below.\n( ( ( False and True ) and False ) and True )", "answer": "False"}
+{"id": 95, "en": "Evaluate the boolean expression below.\n( False and ( ( True or True ) or True ) )", "answer": "False"}
+{"id": 96, "en": "Evaluate the boolean expression below.\n( ( not ( False and True ) ) or True )", "answer": "True"}
+{"id": 97, "en": "Evaluate the boolean expression below.\n( False or ( ( False or True ) or False ) )", "answer": "True"}
+{"id": 98, "en": "Evaluate the boolean expression below.\n( ( ( not False ) and True ) or False )", "answer": "True"}
+{"id": 99, "en": "Evaluate the boolean expression below.\n( False and ( ( False or True ) or True ) )", "answer": "False"}

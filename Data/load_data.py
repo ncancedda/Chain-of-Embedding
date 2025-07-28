@@ -11,6 +11,7 @@ class DatasetInfo:
             for item in jsonlines.Reader(f):
                 self.data.append(item)
         self.data_size = len(self.data)
+        self.has_cached_outputs = self.data_size > 0 and "cached_output" in self.data[0].keys()
 
 
     def load_one_sample(self, idx):

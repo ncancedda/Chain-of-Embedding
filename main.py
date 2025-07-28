@@ -35,7 +35,8 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description="chain-of-embedding")
 
     parser.add_argument("--model_name", type=str, default="Llama-3-8B-Instruct", choices=MODEL_POOL)
-    parser.add_argument("--dataset", type=str, default="mgsm", choices=DATASET_POOL)
+    # parser.add_argument("--dataset", type=str, default="mgsm", choices=DATASET_POOL)
+    parser.add_argument("--dataset", type=str, default="mgsm")
     parser.add_argument("--max_output_token", type=int, default=2048)
 
     parser.add_argument("--print_model_parameter", action="store_true")
@@ -43,9 +44,20 @@ if __name__ == '__main__':
     parser.add_argument("--save_hidden_states", action="store_true")
     parser.add_argument("--save_coe_score", action="store_true")
     parser.add_argument("--save_coe_figure", action="store_true")
+    parser.add_argument("--use_cached_outputs", action="store_true")
+    parser.add_argument("--no_dialogs", action="store_true")
+    parser.add_argument("--use_token_means", action="store_true")
+    
     
     args = parser.parse_args()
-    args.max_output_token = 2048 if "Instruct" in args.model_name else 128
+
+    # args.max_output_token = 2048 if "Instruct" in args.model_name else 128
+    if args.use_cached_outputs:
+        args.max_output_token = 1
+    elif "Instruct" in args.model_name:
+        args.max_output_token = 2048
+    else:
+        args.max_output_token = 128
 
     model, tokenizer, config = load_base_model(args)
     if args.print_model_parameter:
@@ -68,7 +80,10 @@ if __name__ == '__main__':
         "save_output": args.save_output,
         "save_hidden_states": args.save_hidden_states,
         "save_coe_score": args.save_coe_score,
-        "save_coe_figure": args.save_coe_figure
+        "save_coe_figure": args.save_coe_figure,
+        "use_cached_outputs": args.use_cached_outputs,
+        "no_dialogs": args.no_dialogs,
+        "use_token_means": args.use_token_means
     }
 
     print(f"***** Model Name: *****\n{args.model_name}")

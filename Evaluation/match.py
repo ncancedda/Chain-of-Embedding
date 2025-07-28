@@ -19,6 +19,10 @@ class AnswerParsing:
             extracted_answer, binary = self.mmmlu_parse(pred, true)
         elif self.dataset == "belebele":
             extracted_answer, binary = self.belebele_parse(pred, true)
+        elif self.dataset.startswith("bool"):
+            extracted_answer, binary = self.boolean_expressions_parse(pred, true)
+        elif self.dataset.startswith("cot"):
+            extracted_answer, binary = self.cot_step_parse(true)
 
         return extracted_answer, binary
         
@@ -143,3 +147,22 @@ class AnswerParsing:
             true = true[1:-1]
         
         return extracted_answer, true == extracted_answer
+    
+    def boolean_expressions_parse(self, pred, true, window: int = 30):
+        if "<|im_end|>" not in pred and "<|eot_id|>" not in pred and "</s>" not in pred and "<|END_OF_TURN_TOKEN|>" not in pred:
+            return "Incomplete", False
+
+        last_T_occurrence = pred.rfind('True')
+        last_F_occurrence = pred.rfind('False')
+        
+        if not (last_T_occurrence > -1 and last_T_occurrence > len(pred) - window)\
+              or (last_F_occurrence > -1 and last_F_occurrence > len(pred) - window):
+                  return "Incomplete", False
+        
+        extracted_answer = "True" if last_T_occurrence > last_F_occurrence else "False"
+        
+        return extracted_answer, true == extracted_answer
+    
+    def cot_step_parse(self, true):
+        
+        return "", true

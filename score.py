@@ -102,3 +102,37 @@ class CoEScoreInfo:
         al_combdiff_y_var = np.mean(y_list)
 
         return math.sqrt(al_combdiff_x_ave ** 2 + al_combdiff_y_ave ** 2)
+
+class CoTKineticsScoreInfo:
+
+    def __init__(self, hidden_states):
+        self.hidden_states = hidden_states
+        
+    def compute_SME(self):
+        
+        # Semantic Momentum Energy is the same as CoE_Mag
+        hs_all_layer = self.hidden_states
+        layer_num = len(hs_all_layer)
+
+        norm_denominator = np.linalg.norm(hs_all_layer[-1] - hs_all_layer[0], ord=2)
+        al_repdiff = np.array([hs_all_layer[i+1] - hs_all_layer[i] for i in range(layer_num - 1)])
+        al_repdiff_norm = [np.linalg.norm(item, ord=2) / norm_denominator for item in al_repdiff]
+        al_repdiff_ave = np.mean(np.array(al_repdiff_norm))
+        al_repdiff_var = np.var(np.array(al_repdiff_norm))
+        return al_repdiff_norm, al_repdiff_ave, al_repdiff_var
+
+    def compute_SCE(self):
+        
+        # Semantic Curvature Energy
+        hs_all_layer = self.hidden_states
+        layer_num = len(hs_all_layer)
+
+        norm_denominator = np.linalg.norm(hs_all_layer[-1] - hs_all_layer[0], ord=2)
+        al_repdiffdiff = np.array([hs_all_layer[i+2] - 2 * hs_all_layer[i+1] + hs_all_layer[i] for i in range(layer_num - 2)])
+        
+        al_repdiffdiff_norm = [np.linalg.norm(item, ord=2) / norm_denominator for item in al_repdiffdiff]
+        al_repdiff_ave = np.mean(np.array(al_repdiffdiff_norm))
+        al_repdiff_var = np.var(np.array(al_repdiffdiff_norm))
+        return al_repdiffdiff_norm, al_repdiff_ave, al_repdiff_var
+
+
