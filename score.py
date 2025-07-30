@@ -105,8 +105,23 @@ class CoEScoreInfo:
 
 class CoTKineticsScoreInfo:
 
-    def __init__(self, hidden_states):
+    def __init__(self, hidden_states, output_scores, gamma: float):
         self.hidden_states = hidden_states
+        self.output_scores = output_scores
+        self.gamma = gamma
+        self.all_token_re = []
+        self.all_token_max_re = []
+        for token in range(len(self.output_scores)):
+            re = self.output_scores[token][0].tolist()
+            re = F.softmax(torch.tensor(re).to(device), 0).cpu().tolist()
+            self.all_token_re.append(re)
+            self.all_token_max_re.append(max(re))
+        
+    def compute_entropy(self):
+        seq_entropy_list = [entropy(re, base=2) for re in self.all_token_re]
+        seq_entropy = np.mean(seq_entropy_list)
+        return seq_entropy
+        
         
     def compute_SME(self):
         
@@ -135,4 +150,8 @@ class CoTKineticsScoreInfo:
         al_repdiff_var = np.var(np.array(al_repdiffdiff_norm))
         return al_repdiffdiff_norm, al_repdiff_ave, al_repdiff_var
 
-
+    def compute_CoTK(self):
+        _, sme, _ = self.compute_SME()
+        _, sce, _ = self.compute_SCE()
+        entropy = self.compute_entropy()
+        return sme + sce - self.gamma * entropy

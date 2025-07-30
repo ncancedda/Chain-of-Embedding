@@ -33,7 +33,7 @@ project_root_path = os.environ["PROJECT_PATH"]
 sys.path.append(project_root_path)
 from Data.load_data import DatasetInfo
 from prompt_pool import *
-from score import OutputScoreInfo, CoEScoreInfo
+from score import OutputScoreInfo, CoEScoreInfo, CoTKineticsScoreInfo
 
 device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
 
@@ -86,11 +86,15 @@ class Inference:
             output_filedir = os.path.join(project_root_path, f'OutputInfo/{self.language}/Output', self.model_name, self.dataset_name)
             hs_filedir = os.path.join(project_root_path, f'OutputInfo/{self.language}/HiddenStates', self.model_name, self.dataset_name)
             coescore_filedir = os.path.join(project_root_path, f'OutputInfo/{self.language}/CoE', self.model_name, self.dataset_name)
+            cotkscore_filedir = os.path.join(project_root_path, f'OutputInfo/{self.language}/CoTK', self.model_name, self.dataset_name)
             figure_filedir = os.path.join(project_root_path, f'Figure/{self.language}', self.model_name, self.dataset_name)
             should_process = (self.verbose["save_output"] and not os.path.isfile(os.path.join(output_filedir, self.dataset_name + '_' + str(i) + '.pkl'))) \
                 or (self.verbose["save_hidden_states"] and not os.path.isfile(os.path.join(hs_filedir, self.dataset_name + '_' + str(i) + '.pkl'))) \
                     or(self.verbose["save_coe_score"] and not os.path.isfile(os.path.join(coescore_filedir, self.dataset_name + '_' + str(i) + '.pkl'))) \
                         or (self.verbose["save_coe_figure"] and not os.path.isfile(os.path.join(figure_filedir, self.dataset_name + '_' + str(i) + '.png')))
+
+            should_process = should_process or (self.verbose["save_cotk_score"] 
+                                                and not os.path.isfile(os.path.join(cotkscore_filedir, self.dataset_name + '_' + str(i) + '.pkl')))
 
             if should_process:
                 with torch.no_grad():
@@ -123,6 +127,9 @@ class Inference:
                     CoE_score = self.print_CoE_score()
                     if self.verbose["save_coe_score"]: self.save_CoE_score(CoE_score, i) 
                     if self.verbose["save_coe_figure"]: self.save_CoE_figure(hidden_states, i)
+                    
+                    CoTK_score = self.print_CoTKinetics_score()
+                    if self.verbose["save_cotk_score"]: self.save_CoTKinetics_score(CoTK_score, i)
             else:
                 print(f"Skipping already processed sample {i}")
 
@@ -397,3 +404,36 @@ class Inference:
         plt.savefig(os.path.join(filedir, self.dataset_name + '_' + str(i) + '.png'), bbox_inches='tight', pad_inches=0)
         plt.close()
         
+        
+    def print_CoTKinetics_score(self):
+        hidden_states = self.sample_info["output"]["all_token_hidden_states"]
+        output_len = self.sample_info["output"]["output_len"]
+        layer_num = len(hidden_states[1])
+        output_scores = self.sample_info["output"]["output_scores"]
+
+
+        hs_all_layer = []
+        for j in range(layer_num):
+            all_pos_hs = np.array([np.array(hidden_states[pos][j][0][0].cpu()) for pos in range(0, output_len)])
+            hs_all_layer.append(np.mean(all_pos_hs, axis=0))
+        
+        cotkscoreinfo = CoTKineticsScoreInfo(hs_all_layer, output_scores, gamma=self.verbose["cotk_gamma"])
+        _, sme, _ = cotkscoreinfo.compute_SME()
+        _, sce, _ = cotkscoreinfo.compute_SCE()
+        entropy = cotkscoreinfo.compute_entropy()
+        cotk = cotkscoreinfo.compute_CoTK()
+        
+        print(f"********** CoT Kinetics Score Info: **********\nSME {sme}; SCE {sce}; CoTK {cotk}; Entropy {entropy}; Gamma {cotkscoreinfo.gamma}\n")
+        return {
+            "SME": sme,
+            "SCE": sce,
+            "Entropy": entropy,
+            "CoTK": cotk
+        }
+
+    def save_CoTKinetics_score(self, CoTK_score, i):
+        filedir = os.path.join(project_root_path, f'OutputInfo/{self.language}/CoTK', self.model_name, self.dataset_name)
+        if not os.path.exists(filedir):
+            os.makedirs(filedir)
+        with open(os.path.join(filedir, self.dataset_name + '_' + str(i) + '.pkl'), 'wb') as file:
+            pickle.dump(CoTK_score, file)   

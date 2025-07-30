@@ -43,10 +43,13 @@ if __name__ == '__main__':
     parser.add_argument("--save_output", action="store_true")
     parser.add_argument("--save_hidden_states", action="store_true")
     parser.add_argument("--save_coe_score", action="store_true")
+    parser.add_argument("--save_cotk_score", action="store_true")
     parser.add_argument("--save_coe_figure", action="store_true")
     parser.add_argument("--use_cached_outputs", action="store_true")
     parser.add_argument("--no_dialogs", action="store_true")
     parser.add_argument("--use_token_means", action="store_true")
+    parser.add_argument("--cotk_gamma", type=float, default=0.1)
+
     
     
     args = parser.parse_args()
@@ -80,10 +83,12 @@ if __name__ == '__main__':
         "save_output": args.save_output,
         "save_hidden_states": args.save_hidden_states,
         "save_coe_score": args.save_coe_score,
+        "save_cotk_score": args.save_cotk_score,
+        "cotk_gamma" : args.cotk_gamma,
         "save_coe_figure": args.save_coe_figure,
         "use_cached_outputs": args.use_cached_outputs,
         "no_dialogs": args.no_dialogs,
-        "use_token_means": args.use_token_means
+        "use_token_means": args.use_token_means,
     }
 
     print(f"***** Model Name: *****\n{args.model_name}")

@@ -18,6 +18,8 @@ export CUDA_VISIBLE_DEVICES="0,1,2,3,4,5,6,7"
     --print_model_parameter \
     --save_output \
     --save_coe_score \
+    --save_cotk_score \
+    --cotk_gamma 0.8 \
     --save_hidden_states \
     --use_cached_outputs \
     --no_dialogs
