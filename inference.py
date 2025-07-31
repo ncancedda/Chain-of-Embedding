@@ -83,18 +83,22 @@ class Inference:
             }
 
             ### ncan 2025-07-21: checking that the sample has not being processed already before rerunning inference
+            token_aggregation_mode = self.verbose["token_aggregation"]
+
             output_filedir = os.path.join(project_root_path, f'OutputInfo/{self.language}/Output', self.model_name, self.dataset_name)
             hs_filedir = os.path.join(project_root_path, f'OutputInfo/{self.language}/HiddenStates', self.model_name, self.dataset_name)
             coescore_filedir = os.path.join(project_root_path, f'OutputInfo/{self.language}/CoE', self.model_name, self.dataset_name)
             cotkscore_filedir = os.path.join(project_root_path, f'OutputInfo/{self.language}/CoTK', self.model_name, self.dataset_name)
             figure_filedir = os.path.join(project_root_path, f'Figure/{self.language}', self.model_name, self.dataset_name)
-            should_process = (self.verbose["save_output"] and not os.path.isfile(os.path.join(output_filedir, self.dataset_name + '_' + str(i) + '.pkl'))) \
-                or (self.verbose["save_hidden_states"] and not os.path.isfile(os.path.join(hs_filedir, self.dataset_name + '_' + str(i) + '.pkl'))) \
-                    or(self.verbose["save_coe_score"] and not os.path.isfile(os.path.join(coescore_filedir, self.dataset_name + '_' + str(i) + '.pkl'))) \
-                        or (self.verbose["save_coe_figure"] and not os.path.isfile(os.path.join(figure_filedir, self.dataset_name + '_' + str(i) + '.png')))
-
+            should_process = (self.verbose["save_output"] and not os.path.isfile(os.path.join(output_filedir, self.dataset_name + '_' + str(i) + '.pkl')))
+            should_process = should_process or (self.verbose["save_hidden_states"] 
+                                                and not os.path.isfile(os.path.join(hs_filedir, self.dataset_name + f".{token_aggregation_mode}" + '_' + str(i) + '.pkl')))
+            should_process = should_process or(self.verbose["save_coe_score"] 
+                                               and not os.path.isfile(os.path.join(coescore_filedir, self.dataset_name + f".{token_aggregation_mode}" + '_' + str(i) + '.pkl')))
+            should_process = should_process or (self.verbose["save_coe_figure"] 
+                                                and not os.path.isfile(os.path.join(figure_filedir, self.dataset_name + f".{token_aggregation_mode}" + '_' + str(i) + '.png')))
             should_process = should_process or (self.verbose["save_cotk_score"] 
-                                                and not os.path.isfile(os.path.join(cotkscore_filedir, self.dataset_name + '_' + str(i) + '.pkl')))
+                                                and not os.path.isfile(os.path.join(cotkscore_filedir, self.dataset_name + f".{token_aggregation_mode}" + '_' + str(i) + '.pkl')))
 
             if should_process:
                 with torch.no_grad():
@@ -105,7 +109,7 @@ class Inference:
                     self.sample_info["output"]["all_token_hidden_states"] = generation_output.hidden_states # output_len x layer_num x sampling_num x beam_search x hidden_dim
                     
                     
-                    if self.verbose["use_cached_outputs"] and self.has_cached_outputs and self.verbose["use_token_means"]:
+                    if self.verbose["use_cached_outputs"] and self.has_cached_outputs:
                         # Since self.max_output_tokens has been forced to 1 to do a single forward pass with cached outputs
                         self.sample_info["output"]["output_len"] = len(generation_output.scores)
                     else:
@@ -223,8 +227,6 @@ class Inference:
                 model_kwargs,
                 is_encoder_decoder=self.config.is_encoder_decoder,
             )
-            pass
-            
             
             generation_output = GenerateDecoderOnlyOutput(
                     sequences=input_ids,
@@ -234,7 +236,6 @@ class Inference:
                     hidden_states=decoder_hidden_states,
                     past_key_values=model_kwargs.get("past_key_values"), # <<<< Still needs checking validity
                 )
-            pass
         else:
             generation_output = self.model.generate(
                 input_ids=input_ids.to(device),
@@ -352,9 +353,15 @@ class Inference:
         output_len = self.sample_info["output"]["output_len"]
         layer_num = len(hidden_states[1])
 
+        if self.verbose["token_aggregation"] == "average":
+            pos_range = range(0, output_len)
+        elif self.verbose["token_aggregation"] == "last":
+            pos_range = range(output_len - 1, output_len)
+        elif self.verbose["token_aggregation"] == "first":
+            pos_range = range(0, 1)
         hs_all_layer = []
         for j in range(layer_num):
-            all_pos_hs = np.array([np.array(hidden_states[pos][j][0][0].cpu()) for pos in range(0, output_len)])
+            all_pos_hs = np.array([np.array(hidden_states[pos][j][0][0].cpu()) for pos in pos_range])
             hs_all_layer.append(np.mean(all_pos_hs, axis=0))
 
         coescoreinfo = CoEScoreInfo(hs_all_layer)
@@ -374,9 +381,10 @@ class Inference:
 
     def save_CoE_score(self, CoE_score, i):
         filedir = os.path.join(project_root_path, f'OutputInfo/{self.language}/CoE', self.model_name, self.dataset_name)
+        token_aggregation_mode = self.verbose["token_aggregation"]
         if not os.path.exists(filedir):
             os.makedirs(filedir)
-        with open(os.path.join(filedir, self.dataset_name + '_' + str(i) + '.pkl'), 'wb') as file:
+        with open(os.path.join(filedir, self.dataset_name + f".{token_aggregation_mode}" + '_' + str(i) + '.pkl'), 'wb') as file:
             pickle.dump(CoE_score, file)   
 
 
@@ -398,10 +406,11 @@ class Inference:
         ax1.set_ylabel('Y-axis', fontsize=24, fontweight='bold')
         
         '''save'''
+        token_aggregation_mode = self.verbose["token_aggregation"]
         filedir = os.path.join(project_root_path, f'Figure/{self.language}', self.model_name, self.dataset_name)
         if not os.path.exists(filedir):
             os.makedirs(filedir)
-        plt.savefig(os.path.join(filedir, self.dataset_name + '_' + str(i) + '.png'), bbox_inches='tight', pad_inches=0)
+        plt.savefig(os.path.join(filedir, self.dataset_name + f".{token_aggregation_mode}" + '_' + str(i) + '.png'), bbox_inches='tight', pad_inches=0)
         plt.close()
         
         
@@ -411,10 +420,16 @@ class Inference:
         layer_num = len(hidden_states[1])
         output_scores = self.sample_info["output"]["output_scores"]
 
+        if self.verbose["token_aggregation"] == "average":
+            pos_range = range(0, output_len)
+        elif self.verbose["token_aggregation"] == "last":
+            pos_range = range(output_len - 1, output_len)
+        elif self.verbose["token_aggregation"] == "first":
+            pos_range = range(0, 1)
 
         hs_all_layer = []
         for j in range(layer_num):
-            all_pos_hs = np.array([np.array(hidden_states[pos][j][0][0].cpu()) for pos in range(0, output_len)])
+            all_pos_hs = np.array([np.array(hidden_states[pos][j][0][0].cpu()) for pos in pos_range])
             hs_all_layer.append(np.mean(all_pos_hs, axis=0))
         
         cotkscoreinfo = CoTKineticsScoreInfo(hs_all_layer, output_scores, gamma=self.verbose["cotk_gamma"])
@@ -433,7 +448,8 @@ class Inference:
 
     def save_CoTKinetics_score(self, CoTK_score, i):
         filedir = os.path.join(project_root_path, f'OutputInfo/{self.language}/CoTK', self.model_name, self.dataset_name)
+        token_aggregation_mode = self.verbose["token_aggregation"]
         if not os.path.exists(filedir):
             os.makedirs(filedir)
-        with open(os.path.join(filedir, self.dataset_name + '_' + str(i) + '.pkl'), 'wb') as file:
+        with open(os.path.join(filedir, self.dataset_name + f".{token_aggregation_mode}" + '_' + str(i) + '.pkl'), 'wb') as file:
             pickle.dump(CoTK_score, file)   

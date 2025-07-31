@@ -14,7 +14,7 @@ export CUDA_VISIBLE_DEVICES="0,1,2,3,4,5,6,7"
 
 /home/ncan/miniconda3/envs/coeeval/bin/python /home/ncan/Chain-of-Embedding/main.py \
     --model_name Llama-3.1-8B-Instruct \
-    --dataset "cot.bool.nd100.nt3.coe" \
+    --dataset "cot.bool.nd1000.nt5.coe" \
     --print_model_parameter \
     --save_output \
     --save_coe_score \
@@ -22,4 +22,5 @@ export CUDA_VISIBLE_DEVICES="0,1,2,3,4,5,6,7"
     --cotk_gamma 0.8 \
     --save_hidden_states \
     --use_cached_outputs \
+    --token_aggregation "first" \
     --no_dialogs

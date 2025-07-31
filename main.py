@@ -47,8 +47,9 @@ if __name__ == '__main__':
     parser.add_argument("--save_coe_figure", action="store_true")
     parser.add_argument("--use_cached_outputs", action="store_true")
     parser.add_argument("--no_dialogs", action="store_true")
-    parser.add_argument("--use_token_means", action="store_true")
+    # parser.add_argument("--use_token_means", action="store_true")
     parser.add_argument("--cotk_gamma", type=float, default=0.1)
+    parser.add_argument("--token_aggregation", type=str, default="first", choices=["first", "last", "average"])
 
     
     
@@ -88,7 +89,8 @@ if __name__ == '__main__':
         "save_coe_figure": args.save_coe_figure,
         "use_cached_outputs": args.use_cached_outputs,
         "no_dialogs": args.no_dialogs,
-        "use_token_means": args.use_token_means,
+        # "use_token_means": args.use_token_means,
+        "token_aggregation": args.token_aggregation,
     }
 
     print(f"***** Model Name: *****\n{args.model_name}")

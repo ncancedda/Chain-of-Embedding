@@ -39,10 +39,10 @@ class StandardEvaluation:
                 output = pickle.load(file)
             pred_output = output["output_seq"]
 
-            with open(os.path.join(coe_dir, f"{args.dataset}_{str(i)}.pkl"), 'rb') as file:
+            with open(os.path.join(coe_dir, f"{args.dataset}.{args.token_aggregation}_{str(i)}.pkl"), 'rb') as file:
                 coe = pickle.load(file)
 
-            with open(os.path.join(cotk_dir, f"{args.dataset}_{str(i)}.pkl"), 'rb') as file:
+            with open(os.path.join(cotk_dir, f"{args.dataset}.{args.token_aggregation}_{str(i)}.pkl"), 'rb') as file:
                 cotk = pickle.load(file)
 
             extracted_answer, binary = answerparsing.dataset_parse(pred_output, true_output, sample)
@@ -81,6 +81,7 @@ if __name__ == '__main__':
     parser.add_argument("--dataset", type=str, default="mgsm")
     # parser.add_argument("--dataset", type=str, default="mgsm", choices=DATASET_POOL)
     parser.add_argument("--language", type=str, default="en")
+    parser.add_argument("--token_aggregation", type=str, default="first", choices=["first", "last", "average"])
 
     args = parser.parse_args()
 
