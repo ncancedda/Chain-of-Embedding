@@ -18,20 +18,28 @@ device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
 
 
 class OutputScoreInfo:
-    def __init__(self, output_scores):
+    def __init__(self, output_scores, temperature=0.7):
         self.output_scores = output_scores
+        self.temperature = temperature
+        self.all_token_logits = []
         self.all_token_re = []
         self.all_token_max_re = []
         for token in range(len(self.output_scores)):
-            re = self.output_scores[token][0].tolist()
-            re = F.softmax(torch.tensor(re).to(device), 0).cpu().tolist()
+            logits = self.output_scores[token][0].tolist()
+            re = F.softmax(torch.tensor(logits).to(device), 0).cpu().tolist()
+            self.all_token_logits.append(logits)
             self.all_token_re.append(re)
             self.all_token_max_re.append(max(re))
-
+            
     def compute_maxprob(self):
         seq_prob_list = self.all_token_max_re
         max_prob = np.mean(seq_prob_list)
         return max_prob
+    
+    def compute_tempscl(self):
+        seq_prob_list = [F.softmax(torch.tensor(logits) / self.temperature, 0).tolist() for logits in self.all_token_logits]
+        tempscl = np.mean([max(prob) for prob in seq_prob_list])
+        return tempscl
 
     def compute_ppl(self):
         seq_ppl_list = [math.log(max_re) for max_re in self.all_token_max_re]
@@ -42,6 +50,11 @@ class OutputScoreInfo:
         seq_entropy_list = [entropy(re, base=2) for re in self.all_token_re]
         seq_entropy = np.mean(seq_entropy_list)
         return seq_entropy
+    
+    def compute_energy(self):
+        seq_energy_list = [-self.temperature * math.log((torch.tensor(logits) / self.temperature).exp().sum().tolist()) for logits in self.all_token_logits]
+        seq_energy = np.mean(seq_energy_list)
+        return seq_energy
 
 
 
