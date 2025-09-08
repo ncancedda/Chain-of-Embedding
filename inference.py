@@ -329,9 +329,16 @@ class Inference:
         output_len = self.sample_info["output"]["output_len"]
 
         layer_num = len(hidden_states[1])
+        if self.verbose["token_aggregation"] == "average":
+            pos_range = range(0, output_len)
+        elif self.verbose["token_aggregation"] == "last":
+            pos_range = range(output_len - 1, output_len)
+        elif self.verbose["token_aggregation"] == "first":
+            pos_range = range(0, 1)
+
         hs_all_layer = []
         for j in range(layer_num):
-            all_pos_hs = np.array([np.array(hidden_states[pos][j][0][0].cpu()) for pos in range(0, output_len)])
+            all_pos_hs = np.array([np.array(hidden_states[pos][j][0][0].cpu()) for pos in pos_range])
             hs_all_layer.append(np.mean(all_pos_hs, axis=0))
         hidden_states = hs_all_layer
         print(f"********** Hidden State Size: **********\n{np.array(hidden_states).shape}\n")
