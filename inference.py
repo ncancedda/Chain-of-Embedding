@@ -115,14 +115,17 @@ class Inference:
                     else:
                         self.sample_info["output"]["output_len"] = min(self.max_output_token, len(generation_output.scores))
 
-                    output_seq, maxprob, ppl, entropy = self.print_output()
+                    output_seq, maxprob, ppl, entropy, tempscl, energy = self.print_output()
                     output = {'id': i,
                             'answer_type': sample["answer_type"] if self.dataset_name == "theoremqa" else "",
                             'input_seq': self.sample_info["input"]["model_input"],
                             'output_seq': output_seq,
                             'maxprob': maxprob,
                             'ppl': ppl,
-                            'entropy': entropy}
+                            'entropy': entropy,
+                            'tempscl': tempscl,
+                            'energy': energy
+                            }
                     if self.verbose["save_output"]: self.save_output(output, i)
 
                     hidden_states = self.print_hidden_states()
@@ -311,9 +314,11 @@ class Inference:
         maxprob = outputinfo.compute_maxprob()
         ppl = outputinfo.compute_ppl()
         entropy = outputinfo.compute_entropy()
-        print(f"********** Output Info: **********\nmaxprob {maxprob}; perplexity {ppl}; entropy {entropy}\n")
+        tempscl = outputinfo.compute_tempscl()
+        energy = outputinfo.compute_energy()
+        print(f"********** Output Info: **********\nmaxprob {maxprob}; perplexity {ppl}; entropy {entropy}; tempscl {tempscl}; energy {energy}\n")
 
-        return output_seq, maxprob, ppl, entropy
+        return output_seq, maxprob, ppl, entropy, tempscl, energy
 
     
     def save_output(self, output, i):
