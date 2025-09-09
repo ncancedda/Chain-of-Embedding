@@ -93,6 +93,8 @@ if __name__ == '__main__':
     maxprob_list = [output_list[i]["maxprob"] for i in range(len(output_list))]
     ppl_list = [1 / output_list[i]["ppl"] for i in range(len(output_list))]
     entropy_list = [1 / output_list[i]["entropy"] for i in range(len(output_list))]
+    tempscl_list = [output_list[i]["tempscl"] for i in range(len(output_list))]
+    energy_list = [1 / output_list[i]["energy"] for i in range(len(output_list))]
     coer_list = [coe_list[i]["R"] for i in range(len(coe_list))]
     coec_list = [coe_list[i]["C"] for i in range(len(coe_list))]
     cot_kinetics_list = [cotk_list[i]["CoTK"] for i in range(len(cotk_list))]
@@ -101,6 +103,8 @@ if __name__ == '__main__':
     maxprob_auroc, maxprob_fpr95, maxprob_aupr = selfeval.self_eval(maxprob_list, binary_list)
     ppl_auroc, ppl_fpr95, ppl_aupr = selfeval.self_eval(ppl_list, binary_list)
     entropy_auroc, entropy_fpr95, entropy_aupr = selfeval.self_eval(entropy_list, binary_list)
+    tempscl_auroc, tempscl_fpr95, tempscl_aupr = selfeval.self_eval(tempscl_list, binary_list)
+    energy_auroc, energy_fpr95, energy_aupr = selfeval.self_eval(energy_list, binary_list)
     coer_auroc, coer_fpr95, coer_aupr = selfeval.self_eval(coer_list, binary_list)
     coec_auroc, coec_fpr95, coec_aupr = selfeval.self_eval(coec_list, binary_list)
     cotk_auroc, cotk_fpr95, cotk_aupr = selfeval.self_eval(cot_kinetics_list, binary_list)
@@ -108,6 +112,8 @@ if __name__ == '__main__':
     print(f"{'maxprob_auroc'.rjust(13)}: {maxprob_auroc:.2f}    {'maxprob_fpr95'.rjust(13)}: {maxprob_fpr95:.2f}    {'maxprob_aupr'.rjust(13)}: {maxprob_aupr:.2f}")
     print(f"{'ppl_auroc'.rjust(13)}: {ppl_auroc:.2f}    {'ppl_fpr95'.rjust(13)}: {ppl_fpr95:.2f}    {'ppl_aupr'.rjust(13)}: {ppl_aupr:.2f}")
     print(f"{'entropy_auroc'.rjust(13)}: {entropy_auroc:.2f}    {'entropy_fpr95'.rjust(13)}: {entropy_fpr95:.2f}    {'entropy_aupr'.rjust(13)}: {entropy_aupr:.2f}")
+    print(f"{'tempscl_auroc'.rjust(13)}: {tempscl_auroc:.2f}    {'tempscl_fpr95'.rjust(13)}: {tempscl_fpr95:.2f}    {'tempscl_aupr'.rjust(13)}: {tempscl_aupr:.2f}")
+    print(f"{'energy_auroc'.rjust(13)}: {energy_auroc:.2f}    {'energy_fpr95'.rjust(13)}: {energy_fpr95:.2f}    {'energy_aupr'.rjust(13)}: {energy_aupr:.2f}")
     print(f"{'coer_auroc'.rjust(13)}: {coer_auroc:.2f}    {'coer_fpr95'.rjust(13)}: {coer_fpr95:.2f}    {'coer_aupr'.rjust(13)}: {coer_aupr:.2f}")
     print(f"{'coec_auroc'.rjust(13)}: {coec_auroc:.2f}    {'coec_fpr95'.rjust(13)}: {coec_fpr95:.2f}    {'coec_aupr'.rjust(13)}: {coec_aupr:.2f}")
     print(f"{'cotk_auroc'.rjust(13)}: {cotk_auroc:.2f}    {'cotk_fpr95'.rjust(13)}: {cotk_fpr95:.2f}    {'cotk_aupr'.rjust(13)}: {cotk_aupr:.2f}")
