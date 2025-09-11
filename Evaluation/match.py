@@ -19,9 +19,12 @@ class AnswerParsing:
             extracted_answer, binary = self.mmmlu_parse(pred, true)
         elif self.dataset == "belebele":
             extracted_answer, binary = self.belebele_parse(pred, true)
-        elif self.dataset.startswith("bool"):
-            extracted_answer, binary = self.boolean_expressions_parse(pred, true)
-        elif self.dataset.startswith("cot") or self.dataset.startswith("arith"):
+        # elif self.dataset.startswith("bool"):
+        #     extracted_answer, binary = self.boolean_expressions_parse(pred, true)
+        elif self.dataset.startswith("cot") \
+            or self.dataset.startswith("arith") \
+                or self.dataset.startswith("bool") \
+                    or self.dataset.startswith("gsm8k") :
             extracted_answer, binary = self.cot_step_parse(true)
 
         return extracted_answer, binary

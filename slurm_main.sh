@@ -11,10 +11,11 @@
 
 export PROJECT_PATH="/home/ncan/Chain-of-Embedding"
 export CUDA_VISIBLE_DEVICES="0,1,2,3,4,5,6,7"
+export PYTHONPATH=/home/ncan/miniconda3/envs/coeeval/lib/python3.10/site-packages:$PYTHONPATH
 
 /home/ncan/miniconda3/envs/coeeval/bin/python /home/ncan/Chain-of-Embedding/main.py \
     --model_name Llama-3.1-8B-Instruct \
-    --dataset "cot.bool.nd1000.nt5.coe" \
+    --dataset "gsm8k_after_testset_converted" \
     --print_model_parameter \
     --save_output \
     --save_coe_score \
