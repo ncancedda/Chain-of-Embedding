@@ -65,11 +65,11 @@ class SelfEvaluation:
             self.data_all.extend(data_loader.data)
             self.data_size += data_loader.data_size
 
-    def self_eval(self, score_list, binary_list):
-        fpr, tpr, thresholds = roc_curve(binary_list, score_list)
+    def self_eval(self, score_list, binary_list, pos_label=1):
+        fpr, tpr, thresholds = roc_curve(binary_list, score_list, pos_label=pos_label)
         auroc = auc(fpr, tpr)
         fpr95 = float(interpolate.interp1d(tpr, fpr)(0.95))
-        precision, recall, _ = precision_recall_curve(binary_list, score_list)
+        precision, recall, _ = precision_recall_curve(binary_list, score_list, pos_label=pos_label)
         aupr = auc(recall, precision)
 
         return round(auroc * 100, 2), round(fpr95 * 100, 2), round(aupr * 100, 2)
@@ -81,33 +81,44 @@ if __name__ == '__main__':
     parser.add_argument("--dataset", type=str, default="mgsm")
     # parser.add_argument("--dataset", type=str, default="mgsm", choices=DATASET_POOL)
     parser.add_argument("--language", type=str, default="en")
+    parser.add_argument("--pos_label", type=int, default=1, choices=[0,1])
     parser.add_argument("--token_aggregation", type=str, default="first", choices=["first", "last", "average"])
 
     args = parser.parse_args()
+    
+    pos_label = args.pos_label
 
     stdeval = StandardEvaluation([args.dataset])
     acc, output_list, coe_list, cotk_list, binary_list = stdeval.std_eval(args)
     print(f"# Accuracy: {acc}")
 
     input_list = [output_list[i]["input_seq"] for i in range(len(output_list))]
-    maxprob_list = [output_list[i]["maxprob"] for i in range(len(output_list))]
-    ppl_list = [1 / output_list[i]["ppl"] for i in range(len(output_list))]
-    entropy_list = [1 / output_list[i]["entropy"] for i in range(len(output_list))]
-    tempscl_list = [output_list[i]["tempscl"] for i in range(len(output_list))]
-    energy_list = [1 / output_list[i]["energy"] for i in range(len(output_list))]
-    coer_list = [coe_list[i]["R"] for i in range(len(coe_list))]
-    coec_list = [coe_list[i]["C"] for i in range(len(coe_list))]
-    cot_kinetics_list = [cotk_list[i]["CoTK"] for i in range(len(cotk_list))]
+    maxprob_list = [output_list[i]["maxprob"] for i in range(len(output_list))] if pos_label \
+        else [1 / output_list[i]["maxprob"] for i in range(len(output_list))]
+    ppl_list = [1 / output_list[i]["ppl"] for i in range(len(output_list))] if pos_label \
+        else [output_list[i]["ppl"] for i in range(len(output_list))]
+    entropy_list = [1 / output_list[i]["entropy"] for i in range(len(output_list))] if pos_label \
+        else [output_list[i]["entropy"] for i in range(len(output_list))]
+    tempscl_list = [output_list[i]["tempscl"] for i in range(len(output_list))] if pos_label \
+        else [1 / output_list[i]["tempscl"] for i in range(len(output_list))]
+    energy_list = [1 / output_list[i]["energy"] for i in range(len(output_list))] if pos_label \
+        else [output_list[i]["energy"] for i in range(len(output_list))]
+    coer_list = [coe_list[i]["R"] for i in range(len(coe_list))] if pos_label \
+        else [1 / coe_list[i]["R"] for i in range(len(coe_list))]
+    coec_list = [coe_list[i]["C"] for i in range(len(coe_list))] if pos_label \
+        else [1 / coe_list[i]["C"] for i in range(len(coe_list))]
+    cot_kinetics_list = [cotk_list[i]["CoTK"] for i in range(len(cotk_list))] if pos_label \
+        else [1 / cotk_list[i]["CoTK"] for i in range(len(cotk_list))]
 
     selfeval = SelfEvaluation([args.dataset])
-    maxprob_auroc, maxprob_fpr95, maxprob_aupr = selfeval.self_eval(maxprob_list, binary_list)
-    ppl_auroc, ppl_fpr95, ppl_aupr = selfeval.self_eval(ppl_list, binary_list)
-    entropy_auroc, entropy_fpr95, entropy_aupr = selfeval.self_eval(entropy_list, binary_list)
-    tempscl_auroc, tempscl_fpr95, tempscl_aupr = selfeval.self_eval(tempscl_list, binary_list)
-    energy_auroc, energy_fpr95, energy_aupr = selfeval.self_eval(energy_list, binary_list)
-    coer_auroc, coer_fpr95, coer_aupr = selfeval.self_eval(coer_list, binary_list)
-    coec_auroc, coec_fpr95, coec_aupr = selfeval.self_eval(coec_list, binary_list)
-    cotk_auroc, cotk_fpr95, cotk_aupr = selfeval.self_eval(cot_kinetics_list, binary_list)
+    maxprob_auroc, maxprob_fpr95, maxprob_aupr = selfeval.self_eval(maxprob_list, binary_list, pos_label)
+    ppl_auroc, ppl_fpr95, ppl_aupr = selfeval.self_eval(ppl_list, binary_list, pos_label)
+    entropy_auroc, entropy_fpr95, entropy_aupr = selfeval.self_eval(entropy_list, binary_list, pos_label)
+    tempscl_auroc, tempscl_fpr95, tempscl_aupr = selfeval.self_eval(tempscl_list, binary_list, pos_label)
+    energy_auroc, energy_fpr95, energy_aupr = selfeval.self_eval(energy_list, binary_list, pos_label)
+    coer_auroc, coer_fpr95, coer_aupr = selfeval.self_eval(coer_list, binary_list, pos_label)
+    coec_auroc, coec_fpr95, coec_aupr = selfeval.self_eval(coec_list, binary_list, pos_label)
+    cotk_auroc, cotk_fpr95, cotk_aupr = selfeval.self_eval(cot_kinetics_list, binary_list, pos_label)
 
     print(f"{'maxprob_auroc'.rjust(13)}: {maxprob_auroc:.2f}    {'maxprob_fpr95'.rjust(13)}: {maxprob_fpr95:.2f}    {'maxprob_aupr'.rjust(13)}: {maxprob_aupr:.2f}")
     print(f"{'ppl_auroc'.rjust(13)}: {ppl_auroc:.2f}    {'ppl_fpr95'.rjust(13)}: {ppl_fpr95:.2f}    {'ppl_aupr'.rjust(13)}: {ppl_aupr:.2f}")
