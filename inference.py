@@ -354,9 +354,10 @@ class Inference:
     def save_hidden_states(self, hidden_states, i):
         hs = {'hidden_states': hidden_states}
         filedir = os.path.join(project_root_path, f'OutputInfo/{self.language}/HiddenStates', self.model_name, self.dataset_name)
+        token_aggregation_mode = self.verbose["token_aggregation"]
         if not os.path.exists(filedir):
             os.makedirs(filedir)
-        with open(os.path.join(filedir, self.dataset_name + '_' + str(i) + '.pkl'), 'wb') as file:
+        with open(os.path.join(filedir, self.dataset_name + f".{token_aggregation_mode}" + '_' + str(i) + '.pkl'), 'wb') as file:
             pickle.dump(hs, file)
 
 
